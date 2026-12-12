@@ -1,15 +1,13 @@
 class Solution {
     public char repeatedCharacter(String s) {
 
-        int[] freq = new int[26];
-        
+        HashSet <Character> set = new HashSet<>();
+
         for(int i =0; i<s.length(); i++){
-            freq[s.charAt(i) - 'a']++;
-
-            if(freq[s.charAt(i) - 'a'] == 2){
-                    return s.charAt(i);
+            if(set.contains(s.charAt(i))){
+                return s.charAt(i);
             }
-
-        }
+            set.add(s.charAt(i));
+        }        
     return '\0';}
 }
